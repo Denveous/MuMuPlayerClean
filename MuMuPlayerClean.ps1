@@ -268,8 +268,8 @@ function Restore-MuMuChanges {
         $state = Get-PackageState -Adb $Adb -DeviceSerial $DeviceSerial -PackageName $packageName
         if (-not $state.Present) { continue }
         if ($Rooted) { & $Adb -s $DeviceSerial shell "pm unhide --user 0 $packageName" 2>&1 | Out-Null }
-        & $Adb -s $DeviceSerial shell "pm enable --user 0 $packageName" 2>&1 | Out-Null
         & $Adb -s $DeviceSerial shell "cmd package install-existing --user 0 $packageName" 2>&1 | Out-Null
+        & $Adb -s $DeviceSerial shell "pm enable --user 0 $packageName" 2>&1 | Out-Null
         Write-Status ok "Restored $packageName."
     }
     $sogou = Get-PackageState -Adb $Adb -DeviceSerial $DeviceSerial -PackageName $script:SogouPackage
